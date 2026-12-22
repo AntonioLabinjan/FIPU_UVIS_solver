@@ -731,7 +731,23 @@ window.MathJax = {
   .fipu-logo { display:block; height:auto; width:150px; background:#fff; padding:6px 8px; border-radius:8px; box-sizing:border-box; }
   .brand-stack { flex-direction:column; align-items:stretch; }
   .brand-stack .fipu-logo { width:100%; padding:10px 12px; border:1px solid #c0eafb; }
+
+  .sk-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
+  .sk-btn { font:inherit; font-size:.85rem; padding:7px 12px; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:var(--radius); cursor:pointer; text-decoration:none; white-space:nowrap; }
+  .sk-btn:hover { border-color:var(--primary); color:var(--primary); }
+  .sk-btn.primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+  .sk-bar input { font:inherit; font-size:.9rem; padding:7px 10px; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:var(--radius); min-width:0; }
+  #skPage { width:64px; text-align:center; } #skQ { flex:1 1 180px; }
+  .sk-status { font-size:.82rem; color:var(--text-muted); min-height:1.2em; }
+  .sk-banner { background:var(--primary-soft); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:var(--radius); padding:8px 12px; margin-bottom:10px; font-size:.9rem; }
+  .sk-wrap { position:relative; overflow:auto; background:var(--surface-alt); border:1px solid var(--border); border-radius:var(--radius); max-height:78vh; text-align:center; touch-action:pan-x pan-y pinch-zoom; }
+  .sk-stage { position:relative; display:inline-block; line-height:0; } .sk-stage canvas { background:#fff; }
+  .sk-hl { position:absolute; inset:0; pointer-events:none; }
+  .sk-hl i { position:absolute; background:rgba(250,204,21,.45); border-radius:2px; mix-blend-mode:multiply; }
+  .sk-hl i.cur { background:rgba(249,115,22,.5); outline:2px solid #f97316; }
+  .sk-doc-btn { margin-left:10px; vertical-align:middle; }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 </head>
 <body>
 
@@ -1145,6 +1161,10 @@ const CATEGORIES = [
       { id: 'wizard', name: 'Koji alat da koristim?' },
       { id: 'kolokviji_hub', name: 'Svi tipovi zadataka (1a, 1b, 2a, 2b)' }
     ]
+  },
+  {
+    id: 'cat9', title: '9. Literatura',
+    items: [ { id: 'skripta_pdf', name: 'Skripta (Brborović, 2025.)' } ]
   }
 ];
 
@@ -3264,6 +3284,145 @@ function applyPracticeMode() {
   }
 }
 
+// ================= SKRIPTA (PDF.js) =================
+const SKRIPTA_FILE = 'skripta_UVIS_2025.pdf';
+const SKRIPTA_SKIP_PAGES = 8;
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+// Ključne riječi: bez dijakritika, mala slova; prvi pojam je najspecifičniji.
+const SKRIPTA_KEYWORDS = {
+  desc_quant:['aritmeticka sredina','medijan','varijanca uzorka','percentil'], desc_qual:['relativna frekvencija','tablica frekvencija','kvalitativn'],
+  lin_trans:['linearna transformacija','linearne transformacije','linearnom transformacijom'], mult_rule:['princip umnoska','pravilo umnoska','kartezijev'],
+  comb:['kombinatorika','permutacij','varijacij','binomni koeficijent'], events:['unija dogadaja','presjek dogadaja','nezavisnost dogadaja','nezavisni dogadaji'],
+  bayes:['bayesova formula','formula potpune vjerojatnosti','potpuna vjerojatnost','bayes'], disc_gen:['diskretna slucajna varijabla','diskretne slucajne varijable','ocekivanje'],
+  disc_binom:['binomna razdioba','binomna'], disc_pois:['poissonova razdioba','poisson'], disc_geom:['geometrijska razdioba','geometrijska'],
+  disc_hyper:['hipergeometrijska razdioba','hipergeometrijska'], cont_gen:['funkcija gustoce','neprekidna slucajna varijabla','gustoca vjerojatnosti'],
+  cont_norm:['normalna razdioba','standardna normalna','normalna'], cont_exp:['eksponencijalna razdioba','eksponencijalna'],
+  cont_unif:['uniformna razdioba','jednolika razdioba','uniformna'], cont_chi2:['hi-kvadrat','hi kvadrat','chi'], cont_t:['studentova','t-razdioba','t razdioba'],
+  clt:['centralni granicni teorem','granicni teorem','moivre'], ci_mean:['interval pouzdanosti','pouzdanosti za ocekivanje'],
+  ci_prop:['pouzdanosti za proporciju','interval pouzdanosti za udio','proporcij'], hyp_mean:['testiranje hipoteza','nulta hipoteza','z-test','t-test'],
+  hyp_prop:['test za proporciju','testiranje hipoteza o proporciji','proporcij'], lin_reg:['linearna regresija','regresijski pravac','regresij'],
+  two_disc:['zajednicka razdioba','linearna kombinacija','svojstva ocekivanja','ocekivanje zbroja'], two_dice:['dvije kockice','bacanje dviju','kockic'],
+  cont_piece:['po dijelovima','normiranost','funkcija gustoce']
+};
+const sk = { doc:null, loading:null, page:1, zoom:1, tx:{}, hits:[], hi:-1, rt:0, st:0, task:null, pending:null };
+const skEl = id => document.getElementById(id);
+const skNorm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase();
+const skMsg = t => { const e = skEl('skStatus'); if (e) e.textContent = t; };
+
+function skLoad() {
+  if (sk.doc) return Promise.resolve(sk.doc);
+  if (!sk.loading) {
+    if (!window.pdfjsLib) return Promise.reject(new Error('PDF.js se nije učitao (provjerite internetsku vezu).'));
+    sk.loading = pdfjsLib.getDocument(SKRIPTA_FILE).promise.then(d => (sk.doc = d)).catch(e => { sk.loading = null; throw e; });
+  }
+  return sk.loading;
+}
+async function skText(p) {
+  if (sk.tx[p]) return sk.tx[p];
+  const pg = await sk.doc.getPage(p), c = await pg.getTextContent();
+  return (sk.tx[p] = c.items.filter(i => i.str).map(it => ({ n: skNorm(it.str), it })));
+}
+async function skRender() {
+  if (!sk.doc || !skEl('skCanvas')) return;
+  const tok = ++sk.rt, N = sk.doc.numPages;
+  sk.page = Math.min(Math.max(1, sk.page), N);
+  skEl('skPage').value = sk.page; skEl('skTotal').textContent = '/ ' + N;
+  skEl('skOpen').href = SKRIPTA_FILE + '#page=' + sk.page;
+  const pg = await sk.doc.getPage(sk.page), cv = skEl('skCanvas'), box = skEl('skWrap');
+  const scale = Math.max(0.3, (box.clientWidth - 4) / pg.getViewport({ scale: 1 }).width * sk.zoom), vp = pg.getViewport({ scale }), dpr = window.devicePixelRatio || 1;
+  if (sk.task) { sk.task.cancel(); await sk.task.promise.catch(() => {}); }
+  if (tok !== sk.rt) return;
+  cv.width = Math.floor(vp.width * dpr); cv.height = Math.floor(vp.height * dpr);
+  cv.style.width = vp.width + 'px'; cv.style.height = vp.height + 'px';
+  sk.task = pg.render({ canvasContext: cv.getContext('2d'), viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null });
+  try { await sk.task.promise; } catch (e) { return; }
+  if (tok !== sk.rt) return;
+  const hl = skEl('skHl'); hl.innerHTML = '';
+  const cur = sk.hits[sk.hi], items = await skText(sk.page);
+  sk.hits.forEach(h => {
+    if (h.page !== sk.page) return;
+    const o = items[h.ii], t = pdfjsLib.Util.transform(vp.transform, o.it.transform), fh = Math.hypot(t[2], t[3]), w = o.it.width * vp.scale, L = o.n.length || 1;
+    const d = document.createElement('i'); if (h === cur) d.className = 'cur';
+    d.style.cssText = `left:${t[4] + w * h.pos / L}px;top:${t[5] - fh * 0.9}px;width:${Math.max(4, w * h.len / L)}px;height:${fh * 1.1}px`;
+    hl.appendChild(d);
+  });
+  const c = hl.querySelector('.cur'); if (c) { const b = skEl('skWrap'); b.scrollTop = Math.max(0, c.offsetTop - b.clientHeight / 3); }
+}
+function skGo(p) { sk.page = parseInt(p) || 1; skRender(); }
+function skZoom(f) { sk.zoom = Math.min(4, Math.max(0.5, sk.zoom * f)); skRender(); }
+
+async function skScan(terms, from) {
+  const tok = ++sk.st, N = sk.doc.numPages, res = terms.map(() => []);
+  for (let p = from; p <= N; p++) {
+    const items = await skText(p); if (tok !== sk.st) return null;
+    items.forEach((o, ii) => terms.forEach((t, k) => { let i = o.n.indexOf(t); while (i >= 0) { res[k].push({ page: p, ii, pos: i, len: t.length }); i = o.n.indexOf(t, i + 1); } }));
+    if (p % 4 === 0 || p === N) { skMsg(`Pretražujem stranicu ${p} / ${N}...`); await new Promise(r => setTimeout(r)); }
+  }
+  return res;
+}
+function skShowHit() {
+  const n = sk.hits.length, h = sk.hits[sk.hi]; if (!h) return;
+  skEl('skCount').textContent = `${sk.hi + 1}/${n} pronađenih`;
+  skEl('skBanner').innerHTML = `Pronađeno za pojam: <b>${sk.label}</b> (str. ${h.page})`;
+  skEl('skBanner').style.display = ''; sk.page = h.page; skRender();
+}
+function skStep(d) { if (!sk.hits.length) return; sk.hi = (sk.hi + d + sk.hits.length) % sk.hits.length; skShowHit(); }
+async function skSearch(terms, from, auto, labelText) {
+  skEl('skBanner').style.display = 'none'; skEl('skCount').textContent = '';
+  const res = await skScan(terms, from); if (!res) return;
+  skMsg('');
+  const k = res.findIndex(r => r.length);
+  if (k < 0) { sk.hits = []; sk.hi = -1; skEl('skBanner').textContent = `Nema rezultata za: ${labelText}. Pokušajte ručno pretraživanje.`; skEl('skBanner').style.display = ''; skRender(); return; }
+  sk.hits = res[k]; sk.label = auto ? terms[k] : labelText; sk.hi = 0;
+  if (auto) { const c = {}; sk.hits.forEach(h => c[h.page] = (c[h.page] || 0) + 1); const best = +Object.keys(c).sort((a, b) => c[b] - c[a] || a - b)[0]; sk.hi = sk.hits.findIndex(h => h.page === best); }
+  skShowHit();
+}
+function skManual() {
+  const q = skNorm(skEl('skQ').value.trim()); if (q.length < 2 || !sk.doc) return;
+  skSearch([q], 1, false, skEl('skQ').value.trim());
+}
+async function skInit() {
+  skMsg('Učitavam skriptu...');
+  try { await skLoad(); } catch (e) {
+    skMsg(''); skEl('skBanner').innerHTML = `Ne mogu učitati <b>${SKRIPTA_FILE}</b>: ${e.message || e}. Provjerite je li PDF u istom repozitoriju i otvarate li stranicu preko http(s) (ne file://). <a href="${SKRIPTA_FILE}" target="_blank">Otvori PDF ↗</a>`;
+    skEl('skBanner').style.display = ''; return;
+  }
+  skMsg('');
+  const pend = sk.pending; sk.pending = null;
+  if (pend) { sk.page = SKRIPTA_SKIP_PAGES + 1; await skRender(); skSearch(pend.terms.map(skNorm), SKRIPTA_SKIP_PAGES + 1, true, pend.terms[0]); }
+  else { await skRender(); if (sk.hits.length) skShowHit(); }
+}
+function openSkriptaSearch(toolId) {
+  if (!SKRIPTA_KEYWORDS[toolId]) return;
+  sk.pending = { terms: SKRIPTA_KEYWORDS[toolId] }; sk.hits = []; sk.hi = -1; selectTool('skripta_pdf');
+}
+function skriptaBtnHTML(id) {
+  return SKRIPTA_KEYWORDS[id] ? `<button class="sk-btn sk-doc-btn" onclick="openSkriptaSearch('${id}')">📖 Vidi u skripti</button>` : '';
+}
+renderers.skripta_pdf = {
+  cat: '9. Literatura', title: 'Skripta (Brborović, 2025.)',
+  desc: 'Skripta se učitava tek pri prvom otvaranju. Pretraga ide kroz cijeli dokument, a rezultati se označuju na stranici.',
+  init: skInit,
+  html: () => `<div class="card">
+    <div class="sk-bar">
+      <button class="sk-btn" onclick="skGo(sk.page-1)">← Prethodna</button>
+      <input id="skPage" type="number" min="1" value="${sk.page}" aria-label="Broj stranice" onchange="skGo(this.value)"><span id="skTotal" class="sk-status">/ …</span>
+      <button class="sk-btn" onclick="skGo(sk.page+1)">Sljedeća →</button>
+      <button class="sk-btn" onclick="skZoom(1/1.2)" aria-label="Smanji">−</button><button class="sk-btn" onclick="skZoom(1.2)" aria-label="Povećaj">+</button>
+      <a id="skOpen" class="sk-btn" href="${SKRIPTA_FILE}" target="_blank" rel="noopener">Otvori PDF u novom tabu ↗</a>
+    </div>
+    <div class="sk-bar">
+      <input id="skQ" type="search" placeholder="Pretraži cijelu skriptu..." onkeydown="if(event.key==='Enter')skManual()">
+      <button class="sk-btn primary" onclick="skManual()">Traži</button>
+      <button class="sk-btn" onclick="skStep(-1)">← Prethodni rezultat</button><button class="sk-btn" onclick="skStep(1)">Sljedeće podudaranje →</button>
+      <span id="skCount" class="sk-status"></span>
+    </div>
+    <div id="skBanner" class="sk-banner" style="display:none"></div><div id="skStatus" class="sk-status"></div>
+    <div id="skWrap" class="sk-wrap"><div class="sk-stage"><canvas id="skCanvas"></canvas><div id="skHl" class="sk-hl"></div></div></div>
+  </div>`
+};
+let skResize; window.addEventListener('resize', () => { clearTimeout(skResize); skResize = setTimeout(() => { if (currentTool === 'skripta_pdf') skRender(); }, 200); });
+
 function selectTool(id) {
   currentTool = id;
   renderNav(document.getElementById('navSearch').value);
@@ -3273,7 +3432,7 @@ function selectTool(id) {
     <div class="page-header">
       <div>
         <div class="breadcrumb">${t.cat}</div>
-        <h1 class="page-title">${t.title}${eduTooltipHTML(id)}</h1>
+        <h1 class="page-title">${t.title}${eduTooltipHTML(id)}${skriptaBtnHTML(id)}</h1>
         <p class="page-desc">${t.desc}</p>
       </div>
       ${canPractice ? `<button id="practiceBtn" class="toggle-pill ${practiceMode?'active':''}" onclick="togglePracticeMode()">${practiceMode ? '👁 Otključaj rješenje' : '🙈 Vježbaj sam (sakrij)'}</button>` : ''}
@@ -3281,6 +3440,7 @@ function selectTool(id) {
     ${t.html()}`;
   if (t.run) { t.run(); applyPracticeMode(); }
   typeset();
+  if (t.init) t.init();
   if (window.innerWidth <= 900) {
     document.getElementById('sidebar').classList.remove('open');
     document.getElementById('backdrop').classList.remove('open');
