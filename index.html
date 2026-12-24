@@ -746,6 +746,25 @@ window.MathJax = {
   .sk-hl i { position:absolute; background:rgba(250,204,21,.45); border-radius:2px; mix-blend-mode:multiply; }
   .sk-hl i.cur { background:rgba(249,115,22,.5); outline:2px solid #f97316; }
   .sk-doc-btn { margin-left:10px; vertical-align:middle; }
+  /* Priprema za usmeni (sve klase s prefiksom .oe-) */
+  .oe-root { max-width: 820px; }
+  .oe-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .oe-cat { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; font: inherit; font-size: 0.86rem; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+  .oe-cat:hover { border-color: var(--primary); }
+  .oe-cat[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-hover); }
+  .oe-count { flex-shrink: 0; font-size: 0.75rem; color: var(--text-muted); }
+  .oe-random { margin-bottom: 18px; }
+  .oe-meta { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+  .oe-question { font-size: 1.2rem; line-height: 1.45; margin-bottom: 16px; overflow-wrap: break-word; }
+  .oe-answer { margin-top: 14px; padding: 14px 16px; background: var(--primary-soft); border-left: 4px solid var(--primary); border-radius: 9px; font-size: 0.95rem; line-height: 1.65; overflow-wrap: break-word; }
+  .oe-answer b { display: block; font-size: 0.78rem; color: var(--primary-hover); margin-bottom: 4px; }
+  .oe-pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .oe-pager .btn:disabled { opacity: 0.45; cursor: default; }
+  .oe-list { list-style: none; }
+  .oe-list button { display: flex; gap: 10px; width: 100%; text-align: left; font: inherit; font-size: 0.87rem; color: var(--text); background: transparent; border: none; border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+  .oe-list button:hover { background: var(--surface-alt); }
+  .oe-list button[aria-current="true"] { background: var(--primary-soft); color: var(--primary-hover); font-weight: 600; }
+  .oe-num { flex-shrink: 0; min-width: 2ch; color: var(--text-muted); }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 </head>
@@ -1165,6 +1184,10 @@ const CATEGORIES = [
   {
     id: 'cat9', title: '9. Literatura',
     items: [ { id: 'skripta_pdf', name: 'Skripta (Brborović, 2025.)' } ]
+  },
+  {
+    id: 'cat10', title: '10. Usmeni ispit',
+    items: [ { id: 'oral_exam', name: 'Priprema za usmeni' } ]
   }
 ];
 
@@ -3452,6 +3475,109 @@ function toggleSidebar() {
   document.getElementById('sidebar').classList.toggle('open');
   document.getElementById('backdrop').classList.toggle('open');
 }
+
+// ================= PRIPREMA ZA USMENI =================
+const ORAL_FILE = 'oral_exam.json';
+const oe = { data:null, loading:null, cat:0, idx:0, open:false };
+const oeEl = id => document.getElementById(id);
+
+function oeLoad() {
+  if (!oe.loading) {
+    oe.loading = fetch(ORAL_FILE).then(r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(d => {
+      if (!Array.isArray(d.categories) || !d.categories.length || !d.categories.every(c => Array.isArray(c.questions) && c.questions.length)) throw new Error('neispravna struktura datoteke');
+      return (oe.data = d);
+    }).catch(e => { oe.loading = null; throw e; });
+  }
+  return oe.loading;
+}
+
+async function oeInit() {
+  const root = oeEl('oeRoot');
+  root.innerHTML = '<div class="card" role="status">Učitavam pitanja...</div>';
+  try { await oeLoad(); } catch (e) {
+    if (!root.isConnected) return;
+    root.innerHTML = `<div class="card" role="alert"><p><b>Pitanja nije moguće učitati iz datoteke ${ORAL_FILE}.</b></p>
+      <p class="page-desc">Provjerite nalazi li se datoteka u istoj mapi kao index.html i otvarate li stranicu preko http(s), a ne izravno s diska (file://).</p>
+      <p class="page-desc" id="oeErr"></p><button class="btn btn-primary" style="margin-top:12px" onclick="oeInit()">Pokušaj ponovno</button></div>`;
+    oeEl('oeErr').textContent = 'Detalji: ' + e.message;
+    return;
+  }
+  if (!root.isConnected) return; // korisnik je u međuvremenu otvorio drugi alat
+  root.innerHTML = `
+    <div class="oe-cats" id="oeCats" role="group" aria-label="Kategorije"></div>
+    <button class="btn btn-primary oe-random" onclick="oeRandom()">🎲 Nasumično pitanje</button>
+    <div class="card">
+      <div class="oe-meta" id="oeMeta" aria-live="polite"></div>
+      <h2 class="oe-question" id="oeQuestion" aria-live="polite"></h2>
+      <button class="btn btn-secondary" id="oeToggle" aria-controls="oeAnswer" onclick="oeToggle()"></button>
+      <div class="oe-answer" id="oeAnswer"><b>Odgovor</b><div id="oeAnswerText"></div></div>
+      <div class="oe-pager">
+        <button class="btn btn-secondary" id="oePrev" onclick="oeShow(oe.cat, oe.idx - 1)">← Prethodno</button>
+        <button class="btn btn-secondary" id="oeNext" onclick="oeShow(oe.cat, oe.idx + 1)">Sljedeće →</button>
+      </div>
+    </div>
+    <div class="card"><div class="card-title">Pitanja u kategoriji</div><ol class="oe-list" id="oeList"></ol></div>`;
+  oeShow(oe.cat, oe.idx);
+}
+
+// Tekst iz JSON-a upisuje se isključivo preko textContent, pa ostaje točno kakav je u datoteci.
+function oeButton(parts, onClick) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  parts.forEach(([cls, text]) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; b.appendChild(s); });
+  b.onclick = onClick;
+  return b;
+}
+
+function oeShow(cat, idx) {
+  const c = oe.data.categories[cat];
+  if (!c || !c.questions[idx]) return;
+  oe.cat = cat; oe.idx = idx; oe.open = false;
+  const q = c.questions[idx];
+  oeEl('oeCats').replaceChildren(...oe.data.categories.map((k, i) => {
+    const b = oeButton([['', k.title], ['oe-count', k.questions.length + ' pitanja']], () => oeShow(i, 0));
+    b.className = 'oe-cat'; b.setAttribute('aria-pressed', i === cat);
+    return b;
+  }));
+  oeEl('oeList').replaceChildren(...c.questions.map((x, i) => {
+    const li = document.createElement('li');
+    const b = oeButton([['oe-num', x.id + '.'], ['', x.question]], () => { oeShow(cat, i); oeEl('oeMeta').scrollIntoView({ behavior:'smooth', block:'center' }); });
+    if (i === idx) b.setAttribute('aria-current', 'true');
+    li.appendChild(b);
+    return li;
+  }));
+  oeEl('oeMeta').textContent = `${c.title}, pitanje ${idx + 1} od ${c.questions.length} (br. ${q.id})`;
+  oeEl('oeQuestion').textContent = q.question;
+  oeEl('oeAnswerText').textContent = q.answer;
+  oeEl('oePrev').disabled = idx === 0;
+  oeEl('oeNext').disabled = idx === c.questions.length - 1;
+  oeAnswerState();
+}
+
+function oeAnswerState() {
+  oeEl('oeAnswer').hidden = !oe.open;
+  oeEl('oeToggle').textContent = oe.open ? 'Sakrij odgovor' : 'Prikaži odgovor';
+  oeEl('oeToggle').setAttribute('aria-expanded', oe.open);
+}
+function oeToggle() { oe.open = !oe.open; oeAnswerState(); }
+
+// Jednaka vjerojatnost za svako pitanje osim trenutnog (da se ne ponovi odmah).
+function oeRandom() {
+  const all = oe.data.categories.flatMap((c, ci) => c.questions.map((q, qi) => [ci, qi]))
+    .filter(([ci, qi]) => ci !== oe.cat || qi !== oe.idx);
+  if (!all.length) return;
+  oeShow(...all[Math.floor(Math.random() * all.length)]);
+}
+
+renderers.oral_exam = {
+  cat: '10. Usmeni ispit', title: 'Priprema za usmeni',
+  desc: 'Teorijska pitanja po cjelinama. Pokušajte odgovoriti naglas, a zatim provjerite odgovor.',
+  init: oeInit,
+  html: () => '<div class="oe-root" id="oeRoot"></div>'
+};
 
 // Start
 renderNav();
