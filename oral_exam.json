@@ -1,0 +1,295 @@
+{
+  "title": "Priprema za usmeni ispit iz vjerojatnosti i statistike",
+  "language": "hr",
+  "version": "1.0.0",
+  "description": "Baza od 50 teorijskih pitanja i odgovora organiziranih u šest tematskih cjelina.",
+  "totalQuestions": 50,
+  "categories": [
+    {
+      "id": "descriptive_statistics",
+      "title": "Opisna statistika",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Što je populacija, a što uzorak?",
+          "answer": "Populacija je skup svih jedinica ili elemenata koji su predmet statističkog istraživanja. Uzorak je dio populacije na kojem provodimo promatranje ili mjerenje. Uzorak treba biti reprezentativan kako bismo na temelju njegovih obilježja mogli donositi zaključke o cijeloj populaciji."
+        },
+        {
+          "id": 2,
+          "question": "Koja je razlika između kvalitativnih i kvantitativnih podataka?",
+          "answer": "Kvalitativni podaci opisuju određeno svojstvo ili kategoriju i nisu numeričke vrijednosti koje imaju smisleno aritmetičko značenje. Primjeri su krvna grupa i spol. Kvantitativni podaci predstavljaju brojčane vrijednosti, primjerice visinu, temperaturu ili broj djece. Kvantitativni podaci mogu biti diskretni ili neprekidni."
+        },
+        {
+          "id": 3,
+          "question": "Što su frekvencija i relativna frekvencija?",
+          "answer": "Frekvencija neke vrijednosti predstavlja broj njezinih pojavljivanja u promatranom nizu podataka. Relativna frekvencija predstavlja udio pojavljivanja te vrijednosti u ukupnom broju podataka. Računa se kao frekvencija podijeljena s ukupnim brojem podataka. Zbroj svih relativnih frekvencija jednak je 1."
+        },
+        {
+          "id": 4,
+          "question": "Što su aritmetička sredina, medijan i mod?",
+          "answer": "Aritmetička sredina dobiva se dijeljenjem zbroja svih podataka njihovim brojem. Medijan je središnji podatak u nizu sortiranom po veličini, odnosno sredina dvaju središnjih podataka ako je broj podataka paran. Mod je vrijednost koja se najčešće pojavljuje u nizu. Niz može imati više modova."
+        },
+        {
+          "id": 5,
+          "question": "Što su raspon, varijanca i standardna devijacija?",
+          "answer": "Raspon je razlika između najveće i najmanje vrijednosti u nizu podataka. Varijanca je mjera raspršenosti koja se temelji na kvadratima odstupanja podataka od aritmetičke sredine. Uzoračka varijanca računa se dijeljenjem zbroja kvadriranih odstupanja s n−1. Standardna devijacija je pozitivni kvadratni korijen varijance."
+        },
+        {
+          "id": 6,
+          "question": "Što su percentili, kvartili i interkvartilni raspon?",
+          "answer": "Percentil je vrijednost ispod koje se nalazi određeni postotak podataka. Prvi kvartil odgovara 25. percentilu, drugi kvartil 50. percentilu, a treći kvartil 75. percentilu. Drugi kvartil jednak je medijanu. Interkvartilni raspon razlika je trećeg i prvog kvartila te opisuje raspršenost srednjih 50 % podataka."
+        },
+        {
+          "id": 7,
+          "question": "Što je Pearsonov koeficijent korelacije i kako se interpretira?",
+          "answer": "Pearsonov koeficijent korelacije mjeri jačinu i smjer linearne povezanosti između dviju numeričkih varijabli. Vrijednosti se nalaze između −1 i 1. Vrijednost blizu 1 označava snažnu pozitivnu linearnu povezanost, vrijednost blizu −1 snažnu negativnu povezanost, a vrijednost blizu 0 slabu ili nepostojeću linearnu povezanost. Korelacija sama po sebi ne dokazuje uzročnost."
+        }
+      ]
+    },
+    {
+      "id": "combinatorics_classical_probability",
+      "title": "Naivna vjerojatnost i kombinatorika",
+      "questions": [
+        {
+          "id": 8,
+          "question": "Što je slučajni eksperiment, a što prostor elementarnih događaja?",
+          "answer": "Slučajni eksperiment je postupak čiji ishod nije unaprijed sigurno poznat. Skup svih mogućih ishoda slučajnog eksperimenta naziva se prostor elementarnih događaja i označava s Ω. Njegovi elementi nazivaju se elementarni događaji."
+        },
+        {
+          "id": 9,
+          "question": "Što je slučajni događaj?",
+          "answer": "Slučajni događaj je podskup prostora elementarnih događaja Ω. On obuhvaća jedan ili više mogućih ishoda slučajnog eksperimenta. Događaj se ostvaruje ako ostvareni ishod pripada tom podskupu."
+        },
+        {
+          "id": 10,
+          "question": "Što je naivna definicija vjerojatnosti i kada se može primijeniti?",
+          "answer": "Ako je prostor elementarnih događaja konačan i svi elementarni događaji jednako vjerojatni, vjerojatnost događaja E definiramo kao omjer broja povoljnih ishoda i ukupnog broja mogućih ishoda: P(E) = |E| / |Ω|. Važno je da su svi elementarni događaji jednako vjerojatni. Bez tog uvjeta formula se ne može primijeniti."
+        },
+        {
+          "id": 11,
+          "question": "Što je suprotni događaj i kako se računa njegova vjerojatnost?",
+          "answer": "Suprotni događaj događaju E sadrži sve ishode prostora Ω koji ne pripadaju događaju E. Označava se s Eᶜ. Njegova vjerojatnost računa se kao P(Eᶜ) = 1 − P(E)."
+        },
+        {
+          "id": 12,
+          "question": "Koja je razlika između permutacija, varijacija i kombinacija?",
+          "answer": "Permutacije su raspoređivanja svih elemenata nekog skupa, pri čemu je poredak važan. Varijacije su odabiri određenog broja elemenata iz skupa, pri čemu je također važan poredak. Kombinacije su odabiri elemenata kod kojih poredak nije važan."
+        },
+        {
+          "id": 13,
+          "question": "Koja je razlika između odabira s ponavljanjem i bez ponavljanja?",
+          "answer": "Kod odabira s ponavljanjem isti element može biti odabran više puta. Kod odabira bez ponavljanja svaki element može biti odabran najviše jednom. Ta razlika utječe na broj mogućih rasporeda i kombinacija."
+        },
+        {
+          "id": 14,
+          "question": "Što je binomni koeficijent?",
+          "answer": "Binomni koeficijent označava broj načina na koje možemo odabrati k elemenata iz skupa od n elemenata, pri čemu poredak nije važan i nema ponavljanja. Označava se s C(n, k) = n! / (k!(n−k)!). Pojavljuje se u kombinatorici i binomnoj formuli."
+        }
+      ]
+    },
+    {
+      "id": "probability",
+      "title": "Vjerojatnost",
+      "questions": [
+        {
+          "id": 15,
+          "question": "Što je vjerojatnosni prostor?",
+          "answer": "Vjerojatnosni prostor je uređena trojka (Ω, F, P). Skup Ω predstavlja prostor elementarnih događaja, F je sigma-algebra slučajnih događaja, a P je funkcija vjerojatnosti koja svakom događaju iz F pridružuje broj između 0 i 1."
+        },
+        {
+          "id": 16,
+          "question": "Koja su osnovna svojstva vjerojatnosti?",
+          "answer": "Vjerojatnost mora zadovoljavati tri osnovna svojstva: nenegativnost, odnosno P(A) ≥ 0; normalizaciju, odnosno P(Ω) = 1; i sigma-aditivnost, prema kojoj je za prebrojivo mnogo međusobno disjunktnih događaja vjerojatnost njihove unije jednaka zbroju njihovih vjerojatnosti. Iz toga slijedi da je P(∅) = 0, a vjerojatnost svakog događaja nalazi se između 0 i 1."
+        },
+        {
+          "id": 17,
+          "question": "Što su disjunktni događaji?",
+          "answer": "Dva događaja su disjunktna ako nemaju zajedničkih ishoda, odnosno ako im je presjek prazan skup: A ∩ B = ∅. Ako su događaji disjunktni, vrijedi P(A ∪ B) = P(A) + P(B)."
+        },
+        {
+          "id": 18,
+          "question": "Kada su dva slučajna događaja nezavisna?",
+          "answer": "Dva slučajna događaja A i B nezavisna su ako ostvarenje jednog ne utječe na vjerojatnost ostvarenja drugog. Matematički, nezavisnost je definirana uvjetom P(A ∩ B) = P(A) · P(B)."
+        },
+        {
+          "id": 19,
+          "question": "Što je uvjetna vjerojatnost?",
+          "answer": "Uvjetna vjerojatnost događaja A uz uvjet da se dogodio događaj B jest vjerojatnost događaja A promatrana u situaciji u kojoj znamo da se B ostvario. Za P(B) > 0 definirana je formulom P(A | B) = P(A ∩ B) / P(B)."
+        },
+        {
+          "id": 20,
+          "question": "Što je formula potpune vjerojatnosti?",
+          "answer": "Formula potpune vjerojatnosti omogućuje izračun vjerojatnosti događaja na temelju potpunog sustava događaja. Ako događaji H₁, …, Hₙ čine međusobno disjunktnu podjelu prostora Ω, tada vrijedi P(A) = Σᵢ P(Hᵢ) · P(A | Hᵢ)."
+        },
+        {
+          "id": 21,
+          "question": "Što je Bayesova formula?",
+          "answer": "Bayesova formula omogućuje izračun uvjetne vjerojatnosti u obrnutom smjeru, odnosno ažuriranje vjerojatnosti nekog događaja nakon što saznamo da se dogodio drugi događaj. Za događaje A i B, uz odgovarajuće pozitivne vjerojatnosti, vrijedi P(A | B) = P(B | A) · P(A) / P(B)."
+        },
+        {
+          "id": 22,
+          "question": "Koja je razlika između nezavisnosti i disjunktnosti događaja?",
+          "answer": "Disjunktni događaji ne mogu se dogoditi istodobno, dok nezavisni događaji ne utječu jedan na drugi u smislu vjerojatnosti. To nisu isti pojmovi. Ako su dva disjunktna događaja pozitivne vjerojatnosti, ne mogu biti nezavisna jer je vjerojatnost njihova presjeka nula, a umnožak njihovih vjerojatnosti pozitivan."
+        }
+      ]
+    },
+    {
+      "id": "random_variables_distributions",
+      "title": "Slučajne varijable i razdiobe",
+      "questions": [
+        {
+          "id": 23,
+          "question": "Što je slučajna varijabla?",
+          "answer": "Slučajna varijabla je funkcija koja svakom elementarnom događaju slučajnog eksperimenta pridružuje realan broj. Na taj način ishode slučajnog eksperimenta možemo matematički opisati pomoću brojeva."
+        },
+        {
+          "id": 24,
+          "question": "Koja je razlika između diskretne i neprekidne slučajne varijable?",
+          "answer": "Diskretna slučajna varijabla poprima konačno ili prebrojivo mnogo vrijednosti. Neprekidna slučajna varijabla može poprimiti vrijednosti iz intervala realnih brojeva. Primjer diskretne varijable je broj dobiven bacanjem kockice, a primjer neprekidne varijable je vrijeme čekanja."
+        },
+        {
+          "id": 25,
+          "question": "Što je razdioba diskretne slučajne varijable?",
+          "answer": "Razdioba diskretne slučajne varijable opisuje koje vrijednosti varijabla može poprimiti i s kojim vjerojatnostima. Vjerojatnosti svih mogućih vrijednosti moraju biti nenegativne, a njihov zbroj mora biti jednak 1."
+        },
+        {
+          "id": 26,
+          "question": "Što je funkcija distribucije slučajne varijable?",
+          "answer": "Funkcija distribucije slučajne varijable X definirana je kao Fₓ(x) = P(X ≤ x). Ona za svaku realnu vrijednost x daje vjerojatnost da slučajna varijabla poprimi vrijednost manju ili jednaku od x. Funkcija distribucije definirana je i za diskretne i za neprekidne slučajne varijable."
+        },
+        {
+          "id": 27,
+          "question": "Što je funkcija gustoće neprekidne slučajne varijable?",
+          "answer": "Funkcija gustoće opisuje raspodjelu vjerojatnosti neprekidne slučajne varijable. Mora biti nenegativna, a integral funkcije gustoće preko cijelog realnog pravca jednak je 1. Vjerojatnost da varijabla poprimi vrijednost iz intervala dobiva se integriranjem funkcije gustoće preko tog intervala. Za pojedinačnu vrijednost vrijedi P(X = x) = 0."
+        },
+        {
+          "id": 28,
+          "question": "Što je Bernoullijeva slučajna varijabla?",
+          "answer": "Bernoullijeva slučajna varijabla opisuje slučajni eksperiment koji ima samo dva moguća ishoda, najčešće uspjeh i neuspjeh. Poprima vrijednost 1 s vjerojatnošću p, a vrijednost 0 s vjerojatnošću 1 − p. Označava se s X ~ Ber(p)."
+        },
+        {
+          "id": 29,
+          "question": "Što je binomna razdioba i kada se koristi?",
+          "answer": "Binomna razdioba opisuje broj uspjeha u n nezavisnih ponavljanja Bernoullijevog eksperimenta, pri čemu je vjerojatnost uspjeha p jednaka u svakom ponavljanju. Slučajna varijabla poprima vrijednosti od 0 do n, a označava se s X ~ B(n, p)."
+        },
+        {
+          "id": 30,
+          "question": "Što je geometrijska razdioba?",
+          "answer": "Geometrijska razdioba opisuje broj pokušaja potrebnih do prvog uspjeha u nizu nezavisnih Bernoullijevih eksperimenata s jednakom vjerojatnošću uspjeha p. Slučajna varijabla poprima pozitivne cijele vrijednosti, a njezina je razdioba P(X = k) = (1 − p)^(k−1) · p."
+        },
+        {
+          "id": 31,
+          "question": "Što je Poissonova razdioba?",
+          "answer": "Poissonova razdioba opisuje broj pojavljivanja nekog događaja u određenom vremenskom ili prostornom intervalu, kada je poznata njegova prosječna stopa pojavljivanja. Parametar razdiobe je λ > 0, a vjerojatnost je dana formulom P(X = k) = e^(−λ) · λ^k / k!."
+        },
+        {
+          "id": 32,
+          "question": "Što je normalna razdioba i što je standardna normalna razdioba?",
+          "answer": "Normalna razdioba je neprekidna, simetrična razdioba zvonolikog oblika, određena očekivanjem μ i varijancom σ². Standardna normalna razdioba poseban je slučaj normalne razdiobe s očekivanjem 0 i varijancom 1. Označava se s N(0, 1)."
+        }
+      ]
+    },
+    {
+      "id": "expectation_limit_theorems",
+      "title": "Matematičko očekivanje i granični teoremi",
+      "questions": [
+        {
+          "id": 33,
+          "question": "Što je matematičko očekivanje slučajne varijable?",
+          "answer": "Matematičko očekivanje predstavlja srednju vrijednost slučajne varijable i njezin osnovni numerički sažetak. Kod diskretne slučajne varijable računa se kao zbroj umnožaka mogućih vrijednosti i njihovih vjerojatnosti. Kod neprekidne slučajne varijable računa se integriranjem produkta vrijednosti i funkcije gustoće."
+        },
+        {
+          "id": 34,
+          "question": "Koja su osnovna svojstva matematičkog očekivanja?",
+          "answer": "Matematičko očekivanje je linearno. Za slučajne varijable X i Y te konstante a i b vrijedi E(aX + bY) = aE(X) + bE(Y). Očekivanje konstante jednako je samoj konstanti. Za linearnost očekivanja nije potrebna pretpostavka nezavisnosti slučajnih varijabli."
+        },
+        {
+          "id": 35,
+          "question": "Što je varijanca slučajne varijable?",
+          "answer": "Varijanca je osnovna mjera raspršenosti slučajne varijable i predstavlja očekivano kvadratno odstupanje od njezine očekivane vrijednosti: Var(X) = E[(X − E(X))²]. Ona opisuje koliko su vrijednosti slučajne varijable u prosjeku raspršene oko očekivanja."
+        },
+        {
+          "id": 36,
+          "question": "Što je standardna devijacija slučajne varijable?",
+          "answer": "Standardna devijacija je pozitivni kvadratni korijen varijance: SD(X) = √Var(X). Ona predstavlja mjeru raspršenosti izraženu u istoj mjernoj jedinici kao i sama slučajna varijabla."
+        },
+        {
+          "id": 37,
+          "question": "Što je kovarijanca slučajnih varijabli?",
+          "answer": "Kovarijanca je mjera zajedničke varijabilnosti dviju slučajnih varijabli. Definirana je kao Cov(X, Y) = E[(X − E(X))(Y − E(Y))]. Pozitivna kovarijanca upućuje na tendenciju zajedničkog rasta varijabli, a negativna na tendenciju da jedna raste dok druga pada. Kovarijanca jednaka nuli znači da nema linearne povezanosti u smislu kovarijance, ali ne mora značiti nezavisnost."
+        },
+        {
+          "id": 38,
+          "question": "Što je korelacija slučajnih varijabli?",
+          "answer": "Korelacija je standardizirana mjera linearne povezanosti dviju slučajnih varijabli. Dobiva se dijeljenjem njihove kovarijance umnoškom standardnih devijacija: ρ(X, Y) = Cov(X, Y) / (σₓσᵧ). Vrijednosti korelacije nalaze se između −1 i 1. Za razliku od kovarijance, korelacija nema mjernu jedinicu."
+        },
+        {
+          "id": 39,
+          "question": "Što znači da su slučajne varijable nezavisne?",
+          "answer": "Slučajne varijable X i Y nezavisne su ako njihovo zajedničko ponašanje odgovara umnošku njihovih pojedinačnih razdioba. Drugim riječima, poznavanje vrijednosti jedne varijable ne daje informaciju o drugoj. Nezavisnost povlači nultu kovarijancu kada postoje odgovarajuća očekivanja, ali nulta kovarijanca općenito ne povlači nezavisnost."
+        },
+        {
+          "id": 40,
+          "question": "Što je zakon velikih brojeva?",
+          "answer": "Zakon velikih brojeva opisuje ponašanje aritmetičke sredine velikog broja nezavisnih i jednako distribuiranih slučajnih varijabli. Kako broj opažanja raste, uzoračka sredina približava se očekivanoj vrijednosti slučajne varijable. Time se objašnjava zašto prosjek velikog broja ponavljanja eksperimenta postaje stabilniji."
+        },
+        {
+          "id": 41,
+          "question": "Što je centralni granični teorem?",
+          "answer": "Centralni granični teorem kaže da se uzoračka sredina velikog broja nezavisnih i jednako distribuiranih slučajnih varijabli, uz konačno očekivanje i varijancu, nakon odgovarajuće standardizacije približno ponaša kao standardna normalna slučajna varijabla. Teorem je važan jer omogućuje primjenu normalne razdiobe i kada početna razdioba podataka nije normalna."
+        }
+      ]
+    },
+    {
+      "id": "statistical_inference",
+      "title": "Osnove statističkog zaključivanja",
+      "questions": [
+        {
+          "id": 42,
+          "question": "Što je slučajni uzorak, a što opaženi uzorak?",
+          "answer": "Slučajni uzorak je niz nezavisnih i jednako distribuiranih slučajnih varijabli. Opaženi uzorak predstavlja konkretne realizacije tih slučajnih varijabli, odnosno dobivene podatke ili brojeve."
+        },
+        {
+          "id": 43,
+          "question": "Što je statistika, a što procjenitelj?",
+          "answer": "Statistika je funkcija slučajnog uzorka koja ne sadrži nepoznate parametre. Procjenitelj nekog parametra populacije statistika je uzorka kojom procjenjujemo vrijednost tog parametra."
+        },
+        {
+          "id": 44,
+          "question": "Što je nepristrani procjenitelj?",
+          "answer": "Procjenitelj je nepristran ako je njegovo matematičko očekivanje jednako stvarnoj vrijednosti parametra koji procjenjuje: E(θ̂) = θ. To znači da procjenitelj u prosjeku ne precjenjuje niti podcjenjuje stvarnu vrijednost parametra."
+        },
+        {
+          "id": 45,
+          "question": "Što je pristranost procjenitelja?",
+          "answer": "Pristranost procjenitelja predstavlja razliku između očekivanja procjenitelja i stvarne vrijednosti parametra: b(θ̂) = E(θ̂) − θ. Ako je pristranost jednaka nuli, procjenitelj je nepristran. U suprotnom je pristran."
+        },
+        {
+          "id": 46,
+          "question": "Što je srednjekvadratna greška procjenitelja?",
+          "answer": "Srednjekvadratna greška, odnosno MSE, mjera je kvalitete procjenitelja. Definirana je kao očekivana kvadratna razlika između procjene i stvarne vrijednosti parametra: MSE(θ̂) = E[(θ̂ − θ)²]. Može se rastaviti na zbroj varijance procjenitelja i kvadrata njegove pristranosti: MSE(θ̂) = Var(θ̂) + b(θ̂)²."
+        },
+        {
+          "id": 47,
+          "question": "Što znači da je procjenitelj konzistentan?",
+          "answer": "Procjenitelj je konzistentan ako se njegova procjena približava stvarnoj vrijednosti parametra kako veličina uzorka raste. Formalno, vjerojatnost da je pogreška procjene manja od bilo koje unaprijed zadane pozitivne vrijednosti približava se 1 kada broj opažanja teži beskonačnosti."
+        },
+        {
+          "id": 48,
+          "question": "Što su nul-hipoteza, alternativna hipoteza i razina značajnosti?",
+          "answer": "Nul-hipoteza H₀ predstavlja početnu tvrdnju o parametru koju testiramo. Alternativna hipoteza H₁ predstavlja tvrdnju koja se razmatra kao alternativa nul-hipotezi. Razina značajnosti α unaprijed je zadana granica vjerojatnosti pogreške prve vrste, odnosno odbacivanja istinite nul-hipoteze."
+        },
+        {
+          "id": 49,
+          "question": "Koji su osnovni koraci testiranja statističkih hipoteza?",
+          "answer": "Najprije postavljamo nul-hipotezu i alternativnu hipotezu. Zatim određujemo razinu značajnosti, odabiremo testnu statistiku i određujemo kritično područje testa. Nakon toga izračunavamo vrijednost testne statistike na temelju opaženog uzorka. Ako vrijednost pripada kritičnom području, odbacujemo nul-hipotezu; u suprotnom je ne odbacujemo."
+        },
+        {
+          "id": 50,
+          "question": "Što su Pearsonov koeficijent korelacije i linearna regresija?",
+          "answer": "Pearsonov koeficijent korelacije mjeri smjer i jačinu linearne povezanosti između dviju varijabli. Linearna regresija koristi se za modeliranje njihove linearne veze. Model se zapisuje kao Yᵢ = α + βxᵢ + εᵢ, gdje je α odsječak, β nagib regresijskog pravca, a εᵢ slučajna pogreška. Parametri se procjenjuju metodom najmanjih kvadrata."
+        }
+      ]
+    }
+  ]
+}
