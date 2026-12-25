@@ -1,105 +1,98 @@
 UVIS FIPU — Interactive Solver
 
 <p align="center">
-  <strong>Interaktivni alat za učenje, provjeru i korak-po-korak rješavanje zadataka iz vjerojatnosti i statistike.</strong>
-  <br />
-  Fakultet informatike u Puli · Akademska godina 2026./2027.
-</p><p align="center">
   <a href="https://antoniolabinjan.github.io/FIPU_UVIS_solver/">
-    <img src="https://img.shields.io/badge/LAUNCH-OPEN%20SOLVER-4361ee?style=for-the-badge&logo=githubpages&logoColor=white" alt="Open Solver" />
+    <img src="https://img.shields.io/badge/OPEN%20SOLVER-4361EE?style=for-the-badge&logo=githubpages&logoColor=white" alt="Open Solver">
   </a>
 </p><p align="center">
-  <img src="https://img.shields.io/badge/Platform-GitHub%20Pages-222222?style=flat-square&logo=github" />
-  <img src="https://img.shields.io/badge/Architecture-100%25%20Client--Side-2ea44f?style=flat-square" />
-  <img src="https://img.shields.io/badge/JavaScript-Vanilla-f7df1e?style=flat-square&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/MathJax-3-1f425f?style=flat-square" />
-  <img src="https://img.shields.io/badge/Responsive-Desktop%20%26%20Mobile-4361ee?style=flat-square" />
-</p>---
+  <img src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/MathJax-3-1F425F?style=flat-square" alt="MathJax">
+  <img src="https://img.shields.io/badge/PDF.js-Viewer-FF0000?style=flat-square" alt="PDF.js">
+  <img src="https://img.shields.io/badge/Architecture-Client--Side-2EA44F?style=flat-square" alt="Client-side">
+  <img src="https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?style=flat-square&logo=github" alt="GitHub Pages">
+</p>Interaktivni alat za učenje, provjeru i korak-po-korak rješavanje zadataka iz kolegija Uvod u vjerojatnost i statistiku na Fakultetu informatike u Puli.
 
-About
+---
 
-UVIS FIPU Solver je interaktivna web aplikacija razvijena kao pomoćni edukacijski alat za studente kolegija Uvod u vjerojatnost i statistiku na Fakultetu informatike u Puli.
-
-Cilj aplikacije nije samo dobivanje konačnog numeričkog rezultata, već razumijevanje matematičkog postupka, odabira odgovarajuće formule i interpretacije dobivenih rezultata.
-
-Svaki alat pruža detaljan prikaz rješavanja zadatka, uz matematičke izraze, međurezultate i dodatna objašnjenja.
+Informacije o projektu
 
 | 
 Nositelj kolegija| doc. mr. sc. Darko Brborović
 Demonstrator| Antonio Labinjan, univ. bacc. inf.
-Ustanova| Fakultet informatike u Puli (FIPU)
+Ustanova| Fakultet informatike u Puli
 Kolegij| Uvod u vjerojatnost i statistiku
-Akademska godina| 2026./2027.
-Hosting| GitHub Pages
+Akademska godina| 2026./27.
+Aplikacija| "antoniolabinjan.github.io/FIPU_UVIS_solver" (https://antoniolabinjan.github.io/FIPU_UVIS_solver/)
+
+O aplikaciji
+
+UVIS FIPU Solver je interaktivna web aplikacija razvijena kao pomoćni edukacijski alat za studente kolegija Uvod u vjerojatnost i statistiku.
+
+Aplikacija omogućuje detaljno rješavanje matematičkih i statističkih zadataka, uz prikaz korištenih formula, međurezultata i postupaka. Cilj je olakšati razumijevanje gradiva, samostalno vježbanje i pripremu za kolokvije.
+
+Aplikacija radi 100 % client-side, bez backenda i potrebe za bazom podataka. Optimizirana je za desktop i mobilne uređaje te se može hostati putem GitHub Pages servisa.
 
 ---
 
-Features
+Ključne funkcionalnosti
 
-01 · Step-by-step solutions
+1. Korak-po-korak rješavanje
 
-Rješavanje zadataka u stilu Photomatha, s detaljnim prikazom svakog koraka:
-
-- Razrada matematičkog postupka korak po korak.
+- Detaljan prikaz postupka rješavanja u Photomath stilu.
 - Prikaz korištenih formula i međurezultata.
 - Matematički izrazi renderirani pomoću MathJaxa (LaTeX).
-- Jasno prikazani konačni rezultati.
+- Jasno istaknuti konačni rezultati.
 
-02 · Dual explanations
+2. Dvojna objašnjenja
 
-Svaka sekcija sadrži kontekstualni gumb "? Kako radi i kad se koristi" s dva načina objašnjavanja:
+Svaka sekcija sadrži gumb "? Kako radi i kad se koristi" koji pruža:
 
 - Stručno objašnjenje — matematička pozadina, svrha i način primjene metode.
-- Po domaći (zdravoseljački) — pojednostavljeno objašnjenje bez nepotrebnog matematičkog kompliciranja.
-- Prepoznavanje zadatka — kako prepoznati odgovarajuću metodu na kolokviju.
+- Po domaći (zdravoseljački) — jednostavnije objašnjenje koncepta.
+- Prepoznavanje zadatka — kako prepoznati odgovarajući tip zadatka na kolokviju.
 
-03 · Integrated PDF viewer
+3. Ugrađeni PDF.js preglednik
 
-Ugrađeni PDF.js preglednik službene kolegijske skripte ("skripta_UVIS_2025.pdf").
+Integrirani preglednik službene kolegijske skripte ("skripta_UVIS_2025.pdf").
 
-- Responzivni prikaz PDF dokumenta putem HTML "<canvas>" elementa.
+- Responzivni prikaz putem HTML Canvas elementa.
 - Navigacija po stranicama i kontrole zumiranja.
-- Pretraživanje teksta kroz cijeli dokument.
+- Pretraživanje teksta kroz cijeli PDF dokument.
 - Vizualno označavanje pronađenih pojmova (highlight).
-- Fallback opcija za otvaranje dokumenta u novoj kartici.
-- Kontekstualni gumb Vidi u skripti unutar alata, koji automatski navigira do relevantnog pojma.
+- Mogućnost otvaranja PDF-a u novoj kartici.
+- Gumb Vidi u skripti unutar alata za izravnu navigaciju do relevantnog pojma.
 
-04 · Interactive visualizations
+4. Interaktivne vizualizacije
 
-SVG grafovi za vizualno razumijevanje statističkih i probabilističkih koncepata:
+SVG grafovi za lakše razumijevanje statističkih i probabilističkih koncepata:
 
-- Vizualizacije distribucija.
+- Vizualizacije razdioba.
 - Stupčasti dijagrami.
 - Regresijski pravci.
 - Grafički prikaz površina.
-- Dinamički tooltipovi s dodatnim informacijama na hover.
+- Dinamički tooltipovi na hover.
 
-05 · Practice mode
+5. Mod Vježbaj sam
 
-Mod Vježbaj sam omogućuje aktivno rješavanje zadataka:
+- Zamućivanje konačnih rezultata.
+- Samostalno rješavanje prije otkrivanja odgovora.
+- Otkrivanje rješenja jednim klikom.
 
-- Konačni rezultati inicijalno su zamućeni.
-- Student samostalno pokušava riješiti zadatak.
-- Rješenje se otkriva jednim klikom.
+6. R kod za provjeru
 
-06 · R code verification
+- Svaki zadatak uključuje odgovarajući R kod.
+- Sklopivi blokovi izvornog koda.
+- Kopiranje koda jednim klikom.
+- Neovisna provjera dobivenih rezultata.
 
-Svaki zadatak uključuje odgovarajući R kod za neovisnu provjeru rezultata:
+7. Pretraga i Wizard
 
-- Sklopivi blokovi s izvornim kodom.
-- Mogućnost kopiranja koda jednim klikom.
-- Provjera matematičkih rezultata pomoću statističkog jezika R.
+- Globalna tražilica za brzo pronalaženje alata.
+- Interaktivni Wizard koji na temelju opisa zadatka predlaže odgovarajuću metodu i alat.
 
-07 · Search & Wizard
+8. Kolokviji Hub
 
-Brza navigacija kroz velik broj dostupnih alata:
-
-- Global search — pretraživanje svih dostupnih alata.
-- Wizard — interaktivni vodič koji na temelju opisa zadatka predlaže odgovarajući alat.
-
-08 · Kolokviji Hub
-
-Centralizirano mjesto za ponavljanje gradiva kroz stvarne tipove zadataka s prethodnih kolokvija:
+Centralizirano mjesto za ponavljanje kroz stvarne tipove zadataka s prethodnih kolokvija:
 
 - Kolokvij 1a (2024./25.)
 - Kolokvij 1b (2024./25.)
@@ -108,11 +101,11 @@ Centralizirano mjesto za ponavljanje gradiva kroz stvarne tipove zadataka s pret
 
 ---
 
-Available Tools
+Dostupni alati
 
 Aplikacija obuhvaća šest glavnih tematskih cjelina.
 
-1. Descriptive Statistics
+1. Opisna statistika
 
 Kvantitativni podaci
 
@@ -128,9 +121,9 @@ Kvalitativni podaci
 
 Transformacije
 
-- Linearna transformacija podataka ((y = ax + b)).
+- Linearna transformacija podataka (y = ax + b).
 
-2. Combinatorics & Probability
+2. Kombinatorika i osnove vjerojatnosti
 
 - Pravilo umnoška.
 - Permutacije, varijacije i kombinacije (s ponavljanjem i bez ponavljanja).
@@ -140,52 +133,52 @@ Transformacije
   - Razlika.
   - Komplement.
 - Provjera nezavisnosti događaja.
-- Formula potpune vjerojatnosti.
+- Potpuna vjerojatnost.
 - Bayesov teorem.
 
-3. Discrete Random Variables
+3. Diskretne slučajne varijable
 
 - Opća diskretna slučajna varijabla:
-  - (E(X)), (E(X^2)), (Var(X)).
-  - (P(X \leq k)).
+  - E(X), E(X²), Var(X).
+  - P(X ≤ k).
 - Binomna razdioba.
 - Poissonova razdioba.
 - Geometrijska razdioba.
 - Hipergeometrijska razdioba.
 - Dvije diskretne slučajne varijable:
-  - (E(X+Y)).
-  - (Var(aX+bY)).
+  - E(X + Y).
+  - Var(aX + bY).
 - Dvije kockice:
   - Razdioba minimuma.
   - Razdioba maksimuma.
 
-4. Continuous Random Variables
+4. Neprekidne slučajne varijable
 
 - Opća neprekidna slučajna varijabla:
-  - Normiranje konstante (C).
+  - Normiranje konstante C.
   - Izračun vjerojatnosti.
   - Očekivanje.
 - Po dijelovima definirana funkcija gustoće.
-- Normalna razdioba i standardizacija ((Z), (\Phi(z))).
+- Normalna razdioba i standardizacija (Z, Φ(z)).
 - Eksponencijalna razdioba.
 - Uniformna razdioba.
-- Hi-kvadrat razdioba ((\chi^2)).
+- Hi-kvadrat razdioba (χ²).
 - Studentova t-razdioba.
 
-5. Inferential Statistics & Regression
+5. Inferencijalna statistika i regresija
 
 - Centralni granični teorem (CLT).
 - Intervali pouzdanosti:
-  - Za sredinu populacije ((\mu)).
-  - Za proporciju populacije ((p)).
+  - Za sredinu populacije (μ).
+  - Za proporciju populacije (p).
 - Testiranje hipoteza:
-  - Test za sredinu ((H_0: \mu = \mu_0)).
-  - Test za proporciju ((H_0: p = p_0)).
+  - Za sredinu (H₀: μ = μ₀).
+  - Za proporciju (H₀: p = p₀).
 - Jednostavna linearna regresija:
   - Izračun regresijskog pravca.
   - Predviđanje vrijednosti.
 
-6. Learning Resources
+6. Literatura i vježba
 
 - Interaktivni Wizard za odabir alata.
 - Kolokviji Hub (1a, 1b, 2a i 2b).
@@ -193,13 +186,11 @@ Transformacije
 
 ---
 
-Technology Stack
+Tehnologije
 
-Aplikacija je izgrađena bez frontend frameworka i bez potrebe za procesom buildanja.
-
-Technology| Purpose
+Tehnologija| Namjena
 HTML5| Struktura aplikacije
-CSS3| Dizajn i responzivni layout
+CSS3| Dizajn i responzivni prikaz
 Vanilla JavaScript| Logika i interaktivnost
 MathJax 3| Renderiranje matematičkih izraza
 PDF.js| Prikaz i pretraživanje PDF dokumenta
@@ -207,11 +198,13 @@ SVG| Interaktivne grafičke vizualizacije
 Inter| Primarna tipografija
 JetBrains Mono| Monospace tipografija
 
+Aplikacija ne koristi frontend framework niti zahtijeva build proces.
+
 ---
 
-Getting Started
+Pokretanje aplikacije
 
-Run locally
+Lokalno pokretanje
 
 1. Kloniraj repozitorij:
    
@@ -221,48 +214,41 @@ Run locally
    
    cd FIPU_UVIS_solver
 
-3. Provjeri nalazi li se PDF skripta u istoj mapi kao i "index.html" te odgovara li naziv datoteke konstanti "SKRIPTA_FILE" u kodu.
+3. Provjeri nalazi li se PDF skripta u istoj mapi kao i "index.html".
    
-   Zadani naziv:
+   Zadani naziv datoteke:
    
    skripta_UVIS_2025.pdf
+   
+   Naziv mora odgovarati konstanti "SKRIPTA_FILE" u kodu.
 
 4. Pokreni aplikaciju putem lokalnog HTTP servera, primjerice koristeći Live Server ekstenziju u VS Codeu.
-   
-   Alternativno, aplikaciju možeš otvoriti putem GitHub Pages hostinga.
 
-Deployment
+Hosting
 
-Aplikacija je potpuno statična i može se hostati putem GitHub Pages servisa, bez konfiguracije backenda ili dodatne serverske infrastrukture.
+Aplikacija je dostupna putem GitHub Pages servisa:
 
-Live application:
+"Pokreni UVIS FIPU Solver" (https://antoniolabinjan.github.io/FIPU_UVIS_solver/)
 
-https://antoniolabinjan.github.io/FIPU_UVIS_solver/
+Nije potrebna konfiguracija backenda, baze podataka ni dodatne serverske infrastrukture.
 
 ---
 
-Architecture
+Arhitektura
 
-UVIS FIPU Solver koristi client-side arhitekturu.
+Aplikacija koristi potpuno client-side arhitekturu:
 
-- Nema backenda.
-- Nema potrebe za bazom podataka.
-- Nema serverskog izračunavanja.
-- Matematički izračuni i interakcije izvršavaju se u pregledniku korisnika.
-- Aplikacija se može posluživati kao statična web stranica.
+- Bez backenda.
+- Bez baze podataka.
+- Bez serverskog izračunavanja.
+- Svi izračuni i interakcije izvršavaju se u pregledniku korisnika.
+- Statično hostanje putem GitHub Pages servisa.
 
-Ovakav pristup omogućuje jednostavno postavljanje, održavanje i korištenje aplikacije na različitim uređajima.
+Ovakav pristup omogućuje jednostavno postavljanje, održavanje i korištenje aplikacije na desktop i mobilnim uređajima.
 
 ---
 
 <p align="center">
-  <strong>UVIS FIPU Solver</strong>
-  <br />
-  Razvijeno za studente Fakulteta informatike u Puli.
-  <br /><br />
-  <a href="https://antoniolabinjan.github.io/FIPU_UVIS_solver/">Open Application</a>
-  ·
-  <a href="https://github.com/antoniolabinjan/FIPU_UVIS_solver">GitHub Repository</a>
-</p><p align="center">
-  <sub>Academic year 2026/2027 · Fakultet informatike u Puli</sub>
+  <strong>UVIS FIPU Solver</strong><br>
+  Fakultet informatike u Puli · Akademska godina 2026./27.
 </p>
