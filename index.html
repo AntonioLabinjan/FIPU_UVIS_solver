@@ -3658,5 +3658,175 @@ renderers.oral_exam = {
 renderNav();
 selectTool('desc_quant');
 </script>
+<!-- dx:start Distribution Explorer -->
+<style>
+.dx-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.dx .field input[type=range]{padding:0;border:0;background:transparent;box-shadow:none;accent-color:var(--primary);margin-top:8px}
+.dx .field input[type=range]:focus-visible{outline:2px solid var(--primary)}
+.dx-info p{font-size:.88rem;margin-bottom:8px}
+</style>
+<script>
+(() => {
+const clamp = v => Math.min(1, Math.max(0, v));
+const show = v => v > 0 && v < 1e-6 ? v.toExponential(3) : String(+v.toFixed(6));
+const Phi = z => { const p = gammp(0.5, z*z/2); return clamp(z >= 0 ? 0.5 + p/2 : (1-p)/2); };
+const sum = (f, lo, hi) => { let s = 0; for (let k = lo; k <= hi; k++) s += f(k); return clamp(s); };
+const binom = (k,n,p) => k<0||k>n ? 0 : p===0 ? +(k===0) : p===1 ? +(k===n) :
+  Math.exp(logFact(n)-logFact(k)-logFact(n-k)+k*Math.log(p)+(n-k)*Math.log1p(-p));
+const pois = (k,l) => k<0 ? 0 : Math.exp(k*Math.log(l)-l-logFact(k));
+
+// [key, label, default, min, max, step]; min/max may depend on current values
+const near = s => [v=>+(v.mu-4*v.sd).toFixed(1), v=>+(v.mu+4*v.sd).toFixed(1), s];
+const D = {
+ normal: { name:'Normalna', cont:true,
+  fields:[['mu','Očekivanje μ',100,-100,200,0.1],['sd','Std. devijacija σ',15,0.1,50,0.1],
+   ['x','Vrijednost x',115,...near(0.1)],['c','Interval: od c',85,...near(0.1)],['d','Interval: do d',115,...near(0.1)]],
+  info:['Modelira mjerenja koja se simetrično grupiraju oko prosjeka (visina, masa, pogreške mjerenja).',
+   'μ određuje središte krivulje, a σ > 0 njezinu širinu.',
+   '$f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-(x-\\mu)^2/(2\\sigma^2)},\\quad z=\\frac{x-\\mu}{\\sigma},\\quad F(x)=\\Phi(z)$',
+   '$P(c\\le X\\le d)=F(d)-F(c),\\quad E(X)=\\mu,\\quad Var(X)=\\sigma^2$'],
+  calc:v=>{ const F=t=>Phi((t-v.mu)/v.sd), f=t=>stdNormPdf((t-v.mu)/v.sd)/v.sd;
+   return {f, F, G:t=>Phi((v.mu-t)/v.sd), E:v.mu, V:v.sd**2, lo:v.mu-4*v.sd, hi:v.mu+4*v.sd,
+    extra:[['z = (x − μ)/σ',(v.x-v.mu)/v.sd]], marks:[['μ',v.mu]]}; } },
+ binom: { name:'Binomna',
+  fields:[['n','Broj pokusa n',10,1,100,1],['p','Vjerojatnost uspjeha p',0.5,0,1,0.01],['k','Broj uspjeha k',5,0,v=>v.n,1]],
+  info:['Broj uspjeha u n nezavisnih pokusa s dva ishoda i stalnom vjerojatnošću uspjeha.',
+   'n je broj pokusa, p vjerojatnost uspjeha u jednom pokusu, k promatrani broj uspjeha.',
+   '$P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k},\\quad k=0,\\dots,n$','$E(X)=np,\\quad Var(X)=np(1-p)$'],
+  calc:v=>{ const f=k=>binom(k,v.n,v.p); return {f, F:k=>sum(f,0,Math.min(k,v.n)), G:k=>sum(f,k,v.n),
+    E:v.n*v.p, V:v.n*v.p*(1-v.p), lo:0, hi:v.n}; } },
+ pois: { name:'Poissonova',
+  fields:[['l','Stopa λ',4,0.1,50,0.1],['k','Broj događaja k',4,0,120,1]],
+  info:['Broj događaja u fiksnom intervalu kada se događaju nezavisno i stalnom prosječnom stopom (pozivi po satu).',
+   'λ > 0 je prosječan broj događaja po intervalu, k promatrani broj.',
+   '$P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!},\\quad k=0,1,2,\\dots$','$E(X)=Var(X)=\\lambda$'],
+  calc:v=>{ const f=k=>pois(k,v.l), end=Math.ceil(Math.max(v.k,v.l)+20*Math.sqrt(v.l)+50);
+   return {f, F:k=>sum(f,0,k), G:k=>sum(f,k,end), E:v.l, V:v.l, lo:0, hi:Math.max(10,Math.ceil(v.l+5*Math.sqrt(v.l)),v.k+1)}; } },
+ unif: { name:'Uniformna (neprekidna)', cont:true,
+  fields:[['a','Donja granica razdiobe a',0,-50,50,0.1],['b','Gornja granica razdiobe b',10,-50,50,0.1],
+   ['x','Vrijednost x',4,v=>v.a,v=>v.b,0.1],['c','Interval: od c',2,v=>v.a,v=>v.b,0.1],['d','Interval: do d',7,v=>v.a,v=>v.b,0.1]],
+  info:['Slučajna vrijednost na [a, b] gdje podintervali jednake duljine imaju jednaku vjerojatnost (čekanje na bus koji dolazi u pravilnim razmacima).',
+   'a < b su granice razdiobe, a c ≤ d granice intervala za koji se računa vjerojatnost.',
+   '$f(x)=\\frac{1}{b-a}\\ (a\\le x\\le b),\\quad F(x)=\\frac{x-a}{b-a}\\ \\text{na}\\ [a,b]$',
+   '$E(X)=\\frac{a+b}{2},\\quad Var(X)=\\frac{(b-a)^2}{12}$'],
+  calc:v=>{ const w=v.b-v.a, F=t=>clamp((t-v.a)/w); return {f:t=>t>=v.a&&t<=v.b?1/w:0, F, G:t=>clamp((v.b-t)/w),
+    E:(v.a+v.b)/2, V:w*w/12, lo:v.a-0.2*w, hi:v.b+0.2*w, marks:[['a',v.a],['b',v.b]]}; } },
+ dunif: { name:'Uniformna (diskretna)',
+  fields:[['a','Najmanja vrijednost a',1,-50,50,1],['b','Najveća vrijednost b',6,-50,50,1],['k','Vrijednost k',3,v=>v.a,v=>v.b,1]],
+  info:['Svaki cijeli broj od a do b jednako je vjerojatan (pravedna kockica).',
+   'a ≤ b su najmanja i najveća moguća vrijednost, m = b − a + 1 je broj ishoda.',
+   '$P(X=k)=\\frac{1}{m},\\quad k=a,\\dots,b$','$E(X)=\\frac{a+b}{2},\\quad Var(X)=\\frac{m^2-1}{12}$'],
+  calc:v=>{ const m=v.b-v.a+1; return {f:k=>k>=v.a&&k<=v.b?1/m:0, F:k=>clamp((Math.floor(k)-v.a+1)/m),
+    G:k=>clamp((v.b-Math.ceil(k)+1)/m), E:(v.a+v.b)/2, V:(m*m-1)/12, lo:v.a, hi:v.b}; } }
+};
+const defaults = id => Object.fromEntries(D[id].fields.map(f=>[f[0],f[2]]));
+const state = Object.fromEntries(Object.keys(D).map(id=>[id,{v:defaults(id), op:D[id].cont?'between':'eq'}]));
+let cur = 'normal';
+const $ = s => document.querySelector('.dx '+s);
+const val = (x, v) => typeof x === 'function' ? x(v) : x;
+
+// Keeps every configuration valid after `key` changed
+function fix(key) {
+  const v = state[cur].v, gap = cur==='unif' ? 0.1 : 0;
+  const pair = (lo,hi,g) => { if (v[lo] > v[hi]-g) { if (key===lo) v[hi]=+(v[lo]+g).toFixed(2); else v[lo]=+(v[hi]-g).toFixed(2); } };
+  if ('a' in v) pair('a','b',gap);
+  if ('c' in v) pair('c','d',0);
+  if (cur==='binom') v.k = Math.min(v.k, v.n);
+}
+
+function update() {
+  const d = D[cur], {v, op} = state[cur], r = d.calc(v);
+  for (const [k,,,min,max] of d.fields) {
+    const s = $(`[data-r="${k}"]`), n = $(`[data-n="${k}"]`);
+    s.min = val(min,v); s.max = val(max,v); s.value = v[k];
+    if (document.activeElement !== n) n.value = v[k];
+  }
+  const x = d.cont ? v.x : v.k, cards = [];
+  const card = (l,t,h) => cards.push(`<div class="kpi${h?' highlight':''}"><div class="kpi-label" style="text-transform:none">${l}</div><div class="kpi-val">${show(t)}</div></div>`);
+  if (d.cont) {
+    card(`f(${x}) — gustoća, PDF`, r.f(x));
+    card(`F(${x}) = P(X ≤ ${x})`, r.F(x), op==='le');
+    card(`P(X ≥ ${x})`, r.G(x), op==='ge');
+    const q = r.F(v.c) > 0.5 ? r.G(v.c)-r.G(v.d) : r.F(v.d)-r.F(v.c);
+    card(`P(${v.c} ≤ X ≤ ${v.d})`, clamp(q), op==='between');
+  } else {
+    card(`P(X = ${x}) — PMF`, r.f(x), op==='eq');
+    card(`P(X ≤ ${x})`, r.F(x), op==='le');
+    card(`P(X ≥ ${x})`, r.G(x), op==='ge');
+  }
+  (r.extra||[]).forEach(([l,t])=>card(l,t));
+  card('E(X)', r.E); card('Var(X)', r.V); card('Std. devijacija', Math.sqrt(r.V));
+  const hit = t => op==='eq' ? t===x : op==='le' ? t<=x : op==='ge' ? t>=x : t>=v.c && t<=v.d;
+  let chart, note;
+  if (d.cont) {
+    const marks = [...(r.marks||[]), ...(op==='between' ? [['c',v.c],['d',v.d]] : [['x',x]])];
+    chart = svgContinuousCurve({minX:r.lo, maxX:r.hi, pdfFn:r.f, shadeFn:hit, xLabel:'x',
+      vlines:marks.map(([label,m])=>({x:m,label,color:label==='μ'?'#059669':'#dc2626'}))});
+    note = 'Okomita os: gustoća f(x). Vjerojatnost je osjenčana površina (gustoća sama nije vjerojatnost). Oznake izvan raspona grafa nisu prikazane.';
+  } else {
+    const items = [];
+    for (let k=r.lo; k<=r.hi; k++) items.push({x:k, label:String(k), y:r.f(k)});
+    chart = svgDiscreteBars(items, hit);
+    note = `Vodoravna os: ishod k. Visina stupca: P(X = k), najviši stupac = ${show(Math.max(...items.map(i=>i.y)))}. Istaknuti stupci čine odabranu vjerojatnost.`;
+  }
+  $('.dx-out').innerHTML = `<div class="kpi-grid">${cards.join('')}</div>
+    <div class="chart-box"><h4>${d.cont?'Funkcija gustoće':'Funkcija vjerojatnosti'}: ${d.name}</h4>${chart}<div class="legend">${note}</div></div>`;
+  // stagger marker labels so they do not overlap
+  document.querySelectorAll('.dx svg text[font-weight="600"]').forEach((t,i)=>t.setAttribute('y', 28+12*i));
+}
+
+function draw() {
+  const d = D[cur];
+  $('.dx-tabs').innerHTML = Object.entries(D).map(([id,o])=>`<button class="toggle-pill" data-d="${id}" aria-pressed="${id===cur}" style="${id===cur?'border-color:var(--primary);background:var(--primary-soft);color:var(--primary)':''}">${o.name}</button>`).join('');
+  const ops = d.cont ? [['le','P(X ≤ x)'],['ge','P(X ≥ x)'],['between','P(c ≤ X ≤ d)']] : [['eq','P(X = k)'],['le','P(X ≤ k)'],['ge','P(X ≥ k)']];
+  $('.dx-form').innerHTML = d.fields.map(([k,label,,min,max,step])=>`<div class="field"><label for="dx-${k}">${label}</label>
+      <input id="dx-${k}" type="number" data-n="${k}" step="${step}">
+      <input type="range" data-r="${k}" step="${step}" aria-label="${label} (klizač)"></div>`).join('') +
+    `<div class="field"><label for="dx-op">Istakni na grafu</label><select id="dx-op">${ops.map(([o,t])=>`<option value="${o}" ${o===state[cur].op?'selected':''}>${t}</option>`).join('')}</select></div>`;
+  $('.dx-err').textContent = '';
+  $('.dx-info').innerHTML = ['Što modelira i kada se koristi','Parametri','Izračun vjerojatnosti','Očekivanje i varijanca']
+    .map((t,i)=>`<p><b>${t}.</b> ${d.info[i]}</p>`).join('');
+  update(); typeset();
+}
+
+function onInput(e) {
+  const t = e.target, key = t.dataset.n || t.dataset.r;
+  if (t.id === 'dx-op') { state[cur].op = t.value; return update(); }
+  if (!key) return;
+  const [,label,,min,max,step] = D[cur].fields.find(f=>f[0]===key), v = state[cur].v, n = Number(t.value);
+  // hard limits: parameters use the slider limits; a query point of the normal or uniform law may lie outside them
+  const free = D[cur].cont && 'xcd'.includes(key);
+  const lo = free ? -10000 : typeof min==='function' && key==='k' ? -50 : val(min,v);
+  const hi = free ? 10000 : key==='k' && cur==='dunif' ? 50 : val(max,v);
+  const ok = t.value !== '' && Number.isFinite(n) && n>=lo && n<=hi && (step!==1 || Number.isInteger(n));
+  $('.dx-err').textContent = ok ? '' : `${label}: unesite ${step===1?'cijeli broj':'broj'} od ${lo} do ${hi}. Prikazan je zadnji ispravan izračun.`;
+  if (ok) { v[key] = n; fix(key); update(); }
+}
+
+renderers.dist_explorer = {
+  cat:'11. Istraživač razdioba', title:'Istraživač razdioba',
+  desc:'Mijenjajte parametre i odmah pratite kako se mijenjaju razdioba i vjerojatnosti.',
+  html:()=>`<div class="dx"><div class="dx-tabs" role="group" aria-label="Razdioba"></div>
+    <div class="card"><div class="form-grid dx-form"></div>
+      <div class="actions-row"><button class="btn btn-secondary btn-sm dx-reset">Vrati zadane vrijednosti</button></div>
+      <div class="dx-err field-hint" role="alert" style="color:var(--danger)"></div></div>
+    <div class="card dx-out"></div><div class="card dx-info"></div></div>`,
+  init:()=>{
+    const root = document.querySelector('.dx');
+    root.addEventListener('input', onInput);
+    root.addEventListener('focusout', e => { const k=e.target.dataset.n; if (k) { e.target.value=state[cur].v[k]; $('.dx-err').textContent=''; } });
+    root.addEventListener('click', e => {
+      const tab = e.target.closest('[data-d]');
+      if (tab) { cur = tab.dataset.d; draw(); }
+      if (e.target.closest('.dx-reset')) { state[cur] = {v:defaults(cur), op:D[cur].cont?'between':'eq'}; draw(); }
+    });
+    draw();
+  }
+};
+CATEGORIES.push({id:'cat11', title:'11. Istraživač razdioba', items:[{id:'dist_explorer', name:'Interaktivne razdiobe'}]});
+renderNav();
+})();
+</script>
+<!-- dx:end -->
 </body>
 </html>
